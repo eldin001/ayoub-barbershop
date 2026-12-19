@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Bozza: togliere noindex quando il sito va online col suo dominio -->
+<meta name="robots" content="noindex">
+<title>Coleen · almost too late to be here</title>
+<meta name="description" content="Coleen, cantautore. «almost too late to be here», il primo album, è fuori ora. Ascolta l'album, guarda le date dei live e scrivi per il booking.">
+<meta name="theme-color" content="#0d0c0a">
+<!-- Quando c'è il dominio, rendere assoluti og:image e aggiungere og:url e canonical -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Coleen">
+<meta property="og:title" content="Coleen · almost too late to be here">
+<meta property="og:description" content="Il primo album di Coleen è fuori ora.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La copertina di «almost too late to be here»">
+<link rel="icon" type="image/png" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reenie-beanie-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/copertina.jpg" as="image" fetchpriority="high">
+<style>
+/* ---------- Font locali (SIL OFL, vedi fonts/) ---------- */
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/inter-tight-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(fonts/inter-tight-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/courier-prime-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/courier-prime-400-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/courier-prime-700-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Courier Prime"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/courier-prime-700-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Reenie Beanie"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/reenie-beanie-latin.woff2) format("woff2"); }
+
+/* ---------- Base ---------- */
+:root {
+  --nero: #0d0c0a;
+  --nero-2: #16140f;
+  --crema: #ebe3d3;
+  --crema-2: #b9b0a0;
+  --spento: #7d7466;
+  --ambra: #dba64a;
+  --ambra-2: #f0c46e;
+  --linea: rgba(235, 227, 211, .14);
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --mano: "Reenie Beanie", "Bradley Hand", cursive;
+  --pad: clamp(20px, 5vw, 56px);
+  --max: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--nero); color: var(--crema);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--ambra); color: var(--nero); }
+:focus-visible { outline: 2px solid var(--ambra); outline-offset: 3px; border-radius: 2px; }
+
+/* grana da pellicola sopra a tutto */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 100; pointer-events: none;
+  opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mono { font-family: var(--mono); }
+.mano { font-family: var(--mano); color: var(--ambra); font-weight: 400; line-height: 1; }
+.etichetta {
+  font: 400 13px/1.3 var(--mono); letter-spacing: .14em; text-transform: lowercase;
+  color: var(--ambra); margin: 0 0 18px;
+}
+.contenitore { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.salta { position: absolute; left: -9999px; }
+.salta:focus { left: 12px; top: 12px; z-index: 200; background: var(--crema); color: var(--nero); padding: 8px 12px; }
+
+/* ---------- Testata ---------- */
+.testata {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  padding: calc(14px + env(safe-area-inset-top)) var(--pad) 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  transition: background .3s, backdrop-filter .3s;
+}
+.testata.scesa { background: rgba(13, 12, 10, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.marchio { font: 800 20px/1 var(--sans); letter-spacing: -.02em; text-decoration: none; }
+.menu { display: flex; gap: clamp(14px, 3vw, 32px); margin: 0; padding: 0; list-style: none; }
+.menu a {
+  font: 400 13px/1 var(--mono); letter-spacing: .1em; text-decoration: none; color: var(--crema-2);
+  padding: 8px 0; transition: color .2s;
+}
+.menu a:hover { color: var(--ambra); }
+@media (max-width: 420px) { .menu li:nth-child(3) { display: none; } }
+
+/* ---------- Copertina (hero) ---------- */
+.hero {
+  position: relative; min-height: 100svh; display: flex; align-items: center;
+  padding: calc(90px + env(safe-area-inset-top)) 0 70px;
+  background:
+    radial-gradient(ellipse 70% 55% at 70% 45%, rgba(219, 166, 74, .10), transparent 70%),
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .55) 100%);
+}
+.hero .contenitore { display: grid; gap: clamp(36px, 6vw, 80px); align-items: center; }
+@media (min-width: 860px) { .hero .contenitore { grid-template-columns: 1.05fr .95fr; } }
+.hero h1 {
+  margin: 0; font: 800 clamp(76px, 17vw, 184px)/.86 var(--sans); letter-spacing: -.055em;
+}
+.hero .titolo-album {
+  display: block; margin: 18px 0 0 .1em; font-size: clamp(38px, 4.6vw, 58px); max-width: 12em;
+  transform: rotate(-2.5deg); transform-origin: left;
+}
+.hero .sottotitolo { margin: 28px 0 34px; max-width: 30ch; color: var(--crema-2); font-size: 18px; }
+.bottoni { display: flex; flex-wrap: wrap; gap: 12px; }
+.bottone {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  font: 700 14px/1 var(--mono); letter-spacing: .06em; text-decoration: none;
+  border: 1px solid var(--crema); border-radius: 999px; transition: background .2s, color .2s, border-color .2s;
+}
+.bottone svg { width: 16px; height: 16px; flex: none; }
+.bottone.pieno { background: var(--ambra); border-color: var(--ambra); color: var(--nero); }
+.bottone.pieno:hover { background: var(--ambra-2); border-color: var(--ambra-2); }
+.bottone:not(.pieno):hover { background: var(--crema); color: var(--nero); }
+
+.disco { position: relative; justify-self: center; width: min(100%, 470px); }
+.disco img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(235, 227, 211, .06);
+}
+.disco .nota {
+  position: absolute; right: -6px; bottom: -34px; font-size: 30px; transform: rotate(-4deg);
+}
+.disco .nota::before { content: "↑ "; }
+.scorri {
+  position: absolute; left: 50%; bottom: 22px; translate: -50% 0;
+  font: 400 12px/1 var(--mono); letter-spacing: .2em; color: var(--spento); text-decoration: none;
+}
+
+/* ---------- Sezioni ---------- */
+section { position: relative; padding: clamp(80px, 12vw, 150px) 0; }
+h2 {
+  margin: 0 0 clamp(28px, 4vw, 48px); font: 800 clamp(42px, 8vw, 88px)/.92 var(--sans); letter-spacing: -.045em;
+}
+h2 .mano { font-size: .78em; margin-left: .12em; display: inline-block; transform: rotate(-3deg); }
+.riga { border: 0; border-top: 1px solid var(--linea); margin: 0; }
+
+/* ---------- Musica ---------- */
+.musica .griglia { display: grid; gap: clamp(36px, 6vw, 72px); align-items: start; }
+@media (min-width: 860px) { .musica .griglia { grid-template-columns: 1fr 1fr; } }
+.retro {
+  position: relative; overflow: hidden; border-radius: 3px; background: #0a0908;
+  padding: clamp(28px, 5vw, 48px) clamp(22px, 4vw, 44px);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+.retro::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: url(img/chitarra-buio.jpg) center 30% / cover no-repeat;
+  opacity: .22; filter: blur(1px) saturate(.8);
+}
+.retro > * { position: relative; }
+.retro .intestazione { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 26px; }
+.retro .intestazione .lp { font: 400 13px/1.3 var(--mono); color: var(--crema-2); letter-spacing: .08em; white-space: nowrap; }
+.tracce { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.tracce li {
+  counter-increment: t; display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline;
+  padding: 11px 0; border-bottom: 1px dashed rgba(219, 166, 74, .22);
+  font: 400 clamp(17px, 2.2vw, 20px)/1.35 var(--mono); color: var(--ambra);
+}
+.tracce li:last-child { border-bottom: 0; }
+.tracce li::before { content: counter(t, decimal-leading-zero); font-size: 13px; color: var(--spento); }
+.tracce small { display: block; font-size: 13px; color: var(--crema-2); margin-top: 2px; }
+.musica .testo p { color: var(--crema-2); max-width: 46ch; margin: 0 0 18px; }
+.musica .testo p strong { color: var(--crema); font-weight: 600; }
+.singolo {
+  display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: center;
+  margin: 34px 0 36px; padding: 16px; border: 1px solid var(--linea); border-radius: 3px; max-width: 460px;
+}
+.singolo img { width: 92px; height: 92px; object-fit: cover; border-radius: 2px; }
+.singolo p { margin: 0 !important; font-size: 15px; }
+.singolo .mano { font-size: 34px; display: block; margin-bottom: 2px; }
+.lettore { margin-top: 36px; }
+.lettore iframe { width: 100%; border: 0; border-radius: 12px; }
+
+/* ---------- Live ---------- */
+.live { background: var(--nero-2); }
+.pellicola {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 300px); gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 0 var(--pad) 18px; margin-bottom: clamp(48px, 7vw, 80px);
+  scrollbar-width: thin; scrollbar-color: var(--spento) transparent;
+}
+@media (min-width: 1000px) {
+  .pellicola { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); grid-auto-columns: auto; overflow: visible; max-width: var(--max); margin-inline: auto; }
+}
+.pellicola figure { margin: 0; scroll-snap-align: start; }
+.pellicola img {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px;
+  filter: saturate(.9) contrast(1.03);
+}
+.pellicola figcaption { font: 400 12px/1.4 var(--mono); color: var(--spento); margin-top: 8px; letter-spacing: .04em; }
+.live .griglia { display: grid; gap: clamp(36px, 6vw, 72px); }
+@media (min-width: 860px) { .live .griglia { grid-template-columns: 1.15fr .85fr; } }
+.date { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.date li {
+  display: grid; grid-template-columns: 6.2em 1fr; gap: 6px 18px; padding: 20px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.date time { font: 700 15px/1.5 var(--mono); color: var(--ambra); }
+.date strong { display: block; font-weight: 600; font-size: 19px; line-height: 1.25; }
+.date span { color: var(--crema-2); font-size: 15px; }
+.date .passata { font: 400 11px/1 var(--mono); letter-spacing: .12em; color: var(--spento); text-transform: uppercase; margin-top: 6px; display: inline-block; }
+.prossime { margin: 22px 0 0; color: var(--crema-2); font-size: 15px; }
+.booking-box {
+  align-self: start; padding: clamp(26px, 4vw, 40px); border: 1px solid var(--ambra); border-radius: 3px;
+  background: linear-gradient(160deg, rgba(219, 166, 74, .08), transparent 60%);
+}
+.booking-box h3 { margin: 0 0 12px; font: 800 30px/1.05 var(--sans); letter-spacing: -.03em; }
+.booking-box p { margin: 0 0 24px; color: var(--crema-2); }
+.formati { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.formati li { font: 400 13px/1 var(--mono); padding: 8px 12px; border: 1px solid var(--linea); border-radius: 999px; color: var(--crema); }
+
+/* ---------- Bio ---------- */
+.bio .griglia { display: grid; gap: clamp(36px, 6vw, 80px); align-items: center; }
+@media (min-width: 860px) { .bio .griglia { grid-template-columns: .8fr 1.2fr; } }
+.bio figure { margin: 0 0 30px; position: relative; max-width: 420px; }
+.bio figure img { width: 100%; border-radius: 2px; }
+.bio figure .mano { position: absolute; left: -4px; bottom: -40px; font-size: 32px; transform: rotate(-3deg); }
+.bio .testo p { margin: 0 0 20px; max-width: 54ch; color: var(--crema-2); font-size: clamp(17px, 1.6vw, 19px); }
+.bio .testo p.attacco { color: var(--crema); font-size: clamp(21px, 2.4vw, 27px); line-height: 1.4; font-weight: 400; letter-spacing: -.01em; }
+
+/* ---------- Contatti ---------- */
+.contatti { text-align: center; padding-bottom: clamp(70px, 10vw, 120px); }
+.contatti .grande { font-size: clamp(64px, 14vw, 150px); display: block; transform: rotate(-3deg); margin-bottom: 18px; }
+.contatti p { color: var(--crema-2); margin: 0 auto 32px; max-width: 40ch; }
+.contatti .bottoni { justify-content: center; }
+.piede {
+  border-top: 1px solid var(--linea); padding: 28px var(--pad) calc(28px + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  font: 400 12px/1.5 var(--mono); color: var(--spento); letter-spacing: .04em;
+}
+.piede a { text-decoration: none; }
+.piede a:hover { color: var(--ambra); }
+
+/* ---------- Comparsa allo scorrimento ---------- */
+.js .appare { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s ease; }
+.js .appare.vista { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .appare { opacity: 1; transform: none; transition: none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="salta" href="#musica">Vai al contenuto</a>
+
+<header class="testata" id="testata">
+  <a class="marchio" href="#inizio" aria-label="Coleen, torna all'inizio">coleen</a>
+  <nav aria-label="Sezioni">
+    <ul class="menu">
+      <li><a href="#musica">musica</a></li>
+      <li><a href="#live">live</a></li>
+      <li><a href="#bio">bio</a></li>
+      <li><a href="#contatti">contatti</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Copertina ===== -->
+  <section class="hero" id="inizio" aria-labelledby="nome">
+    <div class="contenitore">
+      <div>
+        <p class="etichetta">primo album · fuori ora</p>
+        <h1 id="nome">Coleen</h1>
+        <span class="mano titolo-album">almost too late <span style="white-space:nowrap">to be here</span></span>
+        <p class="sottotitolo">Otto canzoni sospese, scritte a voce bassa. Il primo album di Coleen è su tutte le piattaforme.</p>
+        <div class="bottoni">
+          <a class="bottone pieno" href="https://linktr.ee/coleen_music" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>
+            Ascolta l'album
+          </a>
+          <a class="bottone" href="https://www.instagram.com/coleen.music/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+            @coleen.music
+          </a>
+        </div>
+      </div>
+      <div class="disco">
+        <img src="img/copertina.jpg" width="478" height="477" alt="Copertina di «almost too late to be here»: un ragazzo a capo chino in maglietta chiara, in penombra, attraversato da crepe sottili" fetchpriority="high">
+        <span class="mano nota">2026</span>
+      </div>
+    </div>
+    <a class="scorri" href="#musica" aria-label="Scorri alla musica">scorri ↓</a>
+  </section>
+
+  <hr class="riga">
+
+  <!-- ===== Musica ===== -->
+  <section class="musica" id="musica" aria-labelledby="t-musica">
+    <div class="contenitore">
+      <p class="etichetta appare">01 — musica</p>
+      <h2 id="t-musica" class="appare">L'album <span class="mano">tracklist</span></h2>
+      <div class="griglia">
+        <div class="retro appare">
+          <div class="intestazione">
+            <span class="mano" style="font-size:30px">almost too late to be here</span>
+            <span class="lp">LP · 2026</span>
+          </div>
+          <ol class="tracce">
+            <li>cauterize</li>
+            <li>don't get back to me</li>
+            <li>don't pray</li>
+            <li>hung on you</li>
+            <li>how did i end here</li>
+            <li><span>bones<small>feat. Andrea Dellapiana</small></span></li>
+            <li>more than i can be</li>
+            <li>no medicine</li>
+          </ol>
+        </div>
+        <div class="testo appare">
+          <p><strong>«almost too late to be here»</strong> è il primo album di Coleen: otto brani tra chitarre acustiche, stanze in penombra e ricordi che tornano a galla.</p>
+          <p>Presentato dal vivo con il release party del 13 settembre 2026 all'Outstack Festival di Narzole.</p>
+
+          <div class="singolo">
+            <img src="img/dont-pray.jpg" width="389" height="389" alt="Copertina di «don't pray»: un cielo di nuvole grigie con uno squarcio azzurro" loading="lazy">
+            <p><span class="mano">don't pray</span>Dall'album, insieme a «hung on you» e «don't get back to me».</p>
+          </div>
+
+          <div class="bottoni">
+            <a class="bottone pieno" href="https://linktr.ee/coleen_music" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11l9-5.5z"/></svg>
+              Spotify, Apple Music e altro
+            </a>
+          </div>
+
+          <!--
+            LETTORE SPOTIFY: da Spotify, sull'album: Condividi > Copia link.
+            Il link è tipo https://open.spotify.com/album/XXXXXXXX
+            Mettere XXXXXXXX al posto di ID_ALBUM qui sotto e togliere i segni di commento.
+          <div class="lettore">
+            <iframe title="Ascolta «almost too late to be here» su Spotify" src="https://open.spotify.com/embed/album/ID_ALBUM?theme=0" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Live ===== -->
+  <section class="live" id="live" aria-labelledby="t-live">
+    <div class="contenitore">
+      <p class="etichetta appare">02 — live</p>
+      <h2 id="t-live" class="appare">Dal vivo <span class="mano">on stage</span></h2>
+    </div>
+
+    <div class="pellicola appare" tabindex="0" aria-label="Foto dai concerti, scorri di lato">
+      <figure><img src="img/live-band.jpg" width="389" height="445" alt="Coleen con la chitarra elettrica e la band sotto le lampadine" loading="lazy"><figcaption>con la band</figcaption></figure>
+      <figure><img src="img/live-palco.jpg" width="391" height="445" alt="Coleen canta al microfono con la chitarra, luci a stelline sul palco" loading="lazy"><figcaption>chitarra e voce</figcaption></figure>
+      <figure><img src="img/live-lampada.jpg" width="391" height="445" alt="Coleen di profilo al microfono, sotto una lampada calda" loading="lazy"><figcaption>sotto le luci</figcaption></figure>
+      <figure><img src="img/acustica.jpg" width="389" height="445" alt="Primo piano di Coleen che suona la chitarra acustica con gli auricolari" loading="lazy"><figcaption>in acustico</figcaption></figure>
+      <figure><img src="img/studio.jpg" width="391" height="445" alt="Coleen suona la chitarra acustica e canta in una sessione dal vivo in studio" loading="lazy"><figcaption>live session</figcaption></figure>
+    </div>
+
+    <div class="contenitore">
+      <div class="griglia">
+        <div class="appare">
+          <h3 class="etichetta" style="margin-bottom:20px">ultime date</h3>
+          <!-- Per aggiungere una data: copiare un <li> e cambiare data, titolo e luogo. Togliere <em class="passata"> per le date future. -->
+          <ol class="date" reversed>
+            <li>
+              <time datetime="2026-09-19">19.09.26</time>
+              <div>
+                <strong>Il Quartiere</strong>
+                <span>Saluzzo · sabato ore 21.30</span><br>
+                <em class="passata">passata</em>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-09-13">13.09.26</time>
+              <div>
+                <strong>Album release party</strong>
+                <span>Outstack Festival · Narzole</span><br>
+                <em class="passata">passata</em>
+              </div>
+            </li>
+          </ol>
+          <p class="prossime">Nuove date in arrivo: per non perderle segui <a href="https://www.instagram.com/coleen.music/" target="_blank" rel="noopener">@coleen.music</a>.</p>
+        </div>
+
+        <aside class="booking-box appare" aria-labelledby="t-booking">
+          <p class="etichetta">booking</p>
+          <h3 id="t-booking">Vuoi Coleen nel tuo locale?</h3>
+          <p>Rassegne, festival, cene concerto, serate in acustico: scrivici e troviamo la formula giusta.</p>
+          <ul class="formati" aria-label="Formazioni disponibili">
+            <li>solo</li>
+            <li>in duo</li>
+            <li>con la band</li>
+          </ul>
+          <a class="bottone pieno" href="#contatti">Contatti per il booking</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bio ===== -->
+  <!-- TESTO PROVVISORIO: da sostituire con la biografia scritta da Coleen -->
+  <section class="bio" id="bio" aria-labelledby="t-bio">
+    <div class="contenitore">
+      <p class="etichetta appare">03 — bio</p>
+      <h2 id="t-bio" class="appare">Chi è <span class="mano">Coleen</span></h2>
+      <div class="griglia">
+        <figure class="appare">
+          <img src="img/campo.jpg" width="367" height="520" alt="Coleen in maglietta bianca in mezzo a un prato, con le colline sullo sfondo" loading="lazy">
+          <span class="mano">somewhere, in between</span>
+        </figure>
+        <div class="testo appare">
+          <p class="attacco">Canzoni in inglese per atmosfere sospese, silenzi che emozionano e piccole cose di ogni giorno che diventano ricordi.</p>
+          <p>Coleen è un progetto cantautorale nato con una chitarra acustica e cresciuto sui palchi delle rassegne indipendenti, tra serate in solo, in duo e con la band.</p>
+          <p>Nel 2026 esce «almost too late to be here», il primo album: otto brani, con la partecipazione di Andrea Dellapiana in «bones».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="riga">
+
+  <!-- ===== Contatti ===== -->
+  <section class="contatti" id="contatti" aria-labelledby="t-contatti">
+    <div class="contenitore">
+      <h2 id="t-contatti" class="appare"><span class="mano grande">get in touch</span></h2>
+      <p class="appare">Per concerti, collaborazioni e interviste scrivi a Coleen su Instagram.</p>
+      <!-- Quando c'è un'email per il booking, aggiungere qui:
+           <a class="bottone" href="mailto:EMAIL">EMAIL</a> -->
+      <div class="bottoni appare">
+        <a class="bottone pieno" href="https://ig.me/m/coleen.music" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1v3.3l3-1.7c1.2.4 2.5.6 3.9.6 5.6 0 10-4.1 10-9.6S17.6 2 12 2Zm1 12.6-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8Z"/></svg>
+          Scrivi su Instagram
+        </a>
+        <a class="bottone" href="https://linktr.ee/coleen_music" target="_blank" rel="noopener">Tutti i link</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <span>© 2026 Coleen</span>
+  <span><a href="https://www.instagram.com/coleen.music/" target="_blank" rel="noopener">instagram</a> · <a href="https://linktr.ee/coleen_music" target="_blank" rel="noopener">linktree</a></span>
+</footer>
+
+<script>
+(() => {
+  const testata = document.getElementById('testata');
+  const aggiorna = () => testata.classList.toggle('scesa', window.scrollY > 40);
+  aggiorna();
+  window.addEventListener('scroll', aggiorna, { passive: true });
+
+  const elementi = document.querySelectorAll('.appare');
+  if (!('IntersectionObserver' in window)) { elementi.forEach(e => e.classList.add('vista')); return; }
+  const oss = new IntersectionObserver((voci) => {
+    voci.forEach(v => { if (v.isIntersecting) { v.target.classList.add('vista'); oss.unobserve(v.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  elementi.forEach(e => oss.observe(e));
+})();
+</script>
+</body>
+</html>
